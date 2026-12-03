@@ -1,0 +1,663 @@
+
+/*
+==========================================
+GREENSTOCK - MAIN STYLESHEET
+Step 52.31 - Readability Improvements
+==========================================
+
+Slightly increased font sizes for:
+- Authentication pages
+- Form inputs and labels
+- Buttons
+- Dashboard
+- Sidebar navigation
+- Product, stock and sales modules
+
+Preserves existing theme, spacing,
+responsive layout and Flask functionality.
+*/
+
+
+/* ========================================
+   GLOBAL SETTINGS
+======================================== */
+
+:root {
+    --green-primary: #217346;
+    --green-dark: #155c36;
+    --green-hover: #185d38;
+    --green-light: #e8f5ed;
+
+    --page-background: #f5f7f5;
+    --surface: #ffffff;
+
+    --text-primary: #22332a;
+    --text-secondary: #68766d;
+
+    --border-color: #dce5de;
+
+    --success-bg: #dff5e6;
+    --success-text: #155c36;
+
+    --error-bg: #fde9e6;
+    --error-text: #a52b22;
+
+    --shadow-soft:
+        0 4px 20px rgba(20, 70, 40, 0.04);
+
+    --radius-medium: 10px;
+    --radius-large: 14px;
+
+    /* Readability settings */
+    --font-body: 16px;
+    --font-small: 15px;
+    --font-medium: 17px;
+    --font-large: 20px;
+    --font-heading: 32px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #f4f8f1;
+    color: #263b2a;
+
+    font-size: var(--font-body);
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   EXISTING AUTHENTICATION PAGE STYLES
+======================================== */
+
+h1 {
+    color: #2e7d32;
+    text-align: center;
+
+    margin-top: 50px;
+
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 15px;
+
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+p {
+    text-align: center;
+    margin-top: 20px;
+
+    font-size: var(--font-body);
+    line-height: 1.6;
+}
+
+button {
+    background-color: #388e3c;
+    color: white;
+
+    border: none;
+    padding: 12px 25px;
+    margin: 25px 8px;
+
+    border-radius: 6px;
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: var(--font-body);
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #256b2a;
+}
+
+form {
+    background-color: white;
+
+    width: 90%;
+    max-width: 550px;
+
+    margin: 30px auto;
+    padding: 30px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+form h3 {
+    color: #2e7d32;
+
+    margin-top: 25px;
+    margin-bottom: 15px;
+
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+
+    padding: 11px 12px;
+    margin-top: 8px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+
+    color: var(--text-primary);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    font-size: 15px;
+    color: #818c84;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+form button {
+    width: 100%;
+    font-size: 16px;
+}
+
+.success {
+    color: #2e7d32;
+    background-color: #e8f5e9;
+
+    padding: 12px;
+    border-radius: 5px;
+    margin: 10px 0;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.error {
+    color: #c62828;
+    background-color: #ffebee;
+
+    padding: 12px;
+    border-radius: 5px;
+    margin: 10px 0;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   ACCESSIBLE GLOBAL FORM FOCUS
+======================================== */
+
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+    outline: 2px solid #77b98b;
+    outline-offset: 1px;
+}
+
+button:focus-visible {
+    outline: 3px solid #92d8a8;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   DASHBOARD - SCOPED RESETS
+======================================== */
+
+.gs-layout {
+    background-color: var(--page-background);
+    color: var(--text-primary);
+
+    min-height: 100vh;
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.gs-layout h1,
+.gs-layout h2,
+.gs-layout h3 {
+    margin-top: 0;
+    text-align: left;
+}
+
+.gs-layout p {
+    margin-top: 0;
+    text-align: left;
+}
+
+.gs-layout button {
+    margin: 0;
+    font-family: inherit;
+}
+
+.gs-layout a {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* ========================================
+   SIDEBAR IMPROVEMENTS
+======================================== */
+
+.gs-layout .gs-sidebar {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    min-height: 0;
+
+    overflow-y: auto;
+    align-self: flex-start;
+
+    background: var(--green-dark);
+    color: white;
+
+    font-size: 16px;
+}
+
+.gs-layout .gs-brand {
+    letter-spacing: -0.5px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.gs-layout .gs-nav a {
+    color: #e7f4ea;
+
+    border-radius: 9px;
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.gs-layout .gs-nav a:hover {
+    background-color:
+        rgba(255, 255, 255, 0.11);
+}
+
+.gs-layout .gs-nav a.active {
+    background-color:
+        rgba(255, 255, 255, 0.17);
+
+    color: white;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   IMPORTANT FIX - LOGOUT FORM
+======================================== */
+
+.gs-layout .gs-sidebar .gs-logout {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 24px 0 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.gs-layout .gs-sidebar .gs-logout button {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 12px 15px;
+
+    background: transparent;
+    color: #ffffff;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.35);
+
+    border-radius: 9px;
+
+    text-align: left;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.gs-layout .gs-sidebar .gs-logout button:hover {
+    background-color:
+        rgba(255, 255, 255, 0.12);
+
+    border-color:
+        rgba(255, 255, 255, 0.65);
+}
+
+
+/* ========================================
+   DASHBOARD TYPOGRAPHY
+======================================== */
+
+.gs-layout .gs-header h1 {
+    color: var(--text-primary);
+
+    font-size: 32px;
+    font-weight: 700;
+
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+}
+
+.gs-layout .gs-subtitle {
+    color: var(--text-secondary);
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.gs-layout .gs-section-title {
+    color: var(--text-primary);
+
+    font-size: 22px;
+    font-weight: 700;
+
+    letter-spacing: -0.3px;
+    text-align: left;
+}
+
+.gs-layout .gs-welcome h2,
+.gs-layout .gs-welcome p {
+    text-align: left;
+    color: #ffffff;
+}
+
+.gs-layout .gs-welcome h2 {
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.gs-layout .gs-welcome p {
+    color: #e5f8e9;
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   DASHBOARD CARDS
+======================================== */
+
+.gs-layout .gs-stat,
+.gs-layout .gs-module {
+    box-shadow: var(--shadow-soft);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.gs-layout .gs-stat:hover,
+.gs-layout .gs-module:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 24px rgba(20, 70, 40, 0.08);
+
+    border-color: #b9d7c3;
+}
+
+.gs-layout .gs-stat-label {
+    color: var(--text-secondary);
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.gs-layout .gs-stat-value {
+    color: var(--green-primary);
+
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.gs-layout .gs-warning-stat .gs-stat-value {
+    color: #ad7000;
+}
+
+
+/* ========================================
+   MANAGEMENT MODULE BUTTONS
+======================================== */
+
+.gs-layout .gs-module h3 {
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.gs-layout .gs-module p {
+    color: var(--text-secondary);
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.gs-layout .gs-module a {
+    background-color: var(--green-primary);
+    color: white;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.gs-layout .gs-module a:hover {
+    background-color: var(--green-hover);
+    transform: translateY(-1px);
+}
+
+
+/* ========================================
+   MANAGEMENT TABLE READABILITY
+======================================== */
+
+.gs-layout table {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.gs-layout th {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.gs-layout td {
+    font-size: 16px;
+}
+
+.gs-layout input,
+.gs-layout select,
+.gs-layout textarea {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.gs-layout label {
+    font-size: 16px;
+}
+
+.gs-layout button {
+    font-size: 16px;
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.gs-layout a:focus-visible,
+.gs-layout button:focus-visible {
+    outline: 3px solid #92d8a8;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* ========================================
+   RESPONSIVE DASHBOARD
+======================================== */
+
+@media (max-width: 900px) {
+
+    .gs-layout .gs-main {
+        padding: 20px;
+    }
+
+    .gs-layout .gs-header h1 {
+        font-size: 28px;
+    }
+
+    .gs-layout .gs-stats,
+    .gs-layout .gs-modules {
+        gap: 14px;
+    }
+
+    .gs-layout .gs-section-title {
+        font-size: 20px;
+    }
+
+    .gs-layout .gs-stat-value {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 680px) {
+
+    .gs-layout {
+        display: block;
+    }
+
+    .gs-layout .gs-sidebar {
+        position: static;
+
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        overflow: visible;
+    }
+
+    .gs-layout .gs-main {
+        padding: 17px;
+    }
+
+    .gs-layout .gs-stats,
+    .gs-layout .gs-modules {
+        grid-template-columns: 1fr;
+    }
+
+    .gs-layout .gs-header h1 {
+        font-size: 26px;
+    }
+
+    .gs-layout .gs-welcome h2 {
+        font-size: 22px;
+    }
+
+    .gs-layout .gs-section-title {
+        font-size: 20px;
+    }
+
+    .gs-layout .gs-stat-value {
+        font-size: 28px;
+    }
+
+    .gs-layout .gs-sidebar .gs-logout {
+        margin-top: 20px;
+    }
+
+    form {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenStock - Login Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>GreenStock</h1>
+    <h2>Login Verification</h2>
+
+    <p>Enter the 6-digit verification code sent to your email.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('verify_login_otp') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="otp">Verification Code</label>
+        <input
+            type="text"
+            id="otp"
+            name="otp"
+            maxlength="6"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            placeholder="Enter 6-digit code"
+            required
+        >
+
+        <button type="submit">Verify Code</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('resend_login_otp') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Resend Code</button>
+    </form>
+
+</body>
+</html>

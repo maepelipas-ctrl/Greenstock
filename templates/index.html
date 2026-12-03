@@ -1,0 +1,1266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f2e9">
+
+    <title>GreenStock | Gardening Inventory & Sales</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #f5f2e9;
+            --paper: #fffefa;
+            --forest: #244735;
+            --forest-deep: #1b3c2d;
+            --forest-soft: #355a43;
+            --sage: #e5e9da;
+            --sage-light: #f0f3ea;
+            --olive: #788c64;
+            --earth: #a98f77;
+            --text: #293b2e;
+            --muted: #778476;
+            --border: #e2e5da;
+            --serif: "DM Serif Display", Georgia, serif;
+            --sans: "Inter", Arial, sans-serif;
+            --navbar-height: 88px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background: var(--cream);
+            color: var(--text);
+            font: 14px/1.7 var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        :is(a, button):focus-visible {
+            outline: 3px solid #91b583;
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: min(1170px, calc(100% - 64px));
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            position: relative;
+            z-index: 10;
+            min-height: var(--navbar-height);
+            border-bottom: 1px solid var(--border);
+            background: var(--cream);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: var(--navbar-height);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-symbol {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: var(--forest);
+            color: #e9f0dc;
+        }
+
+        .brand-symbol svg {
+            width: 25px;
+            height: 25px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .brand-name {
+            color: var(--forest);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+        }
+
+        .brand-name span {
+            color: var(--olive);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link {
+            padding: 10px 17px;
+            border-radius: 9px;
+            color: var(--forest);
+            font-size: 13px;
+            font-weight: 700;
+            transition: background .2s;
+        }
+
+        .nav-link:hover {
+            background: var(--sage);
+        }
+
+        .nav-register {
+            background: var(--forest);
+            color: white;
+        }
+
+        .nav-register:hover {
+            background: var(--forest-soft);
+        }
+
+        /* FLASH MESSAGES */
+
+        .messages {
+            padding-top: 20px;
+        }
+
+        .alert {
+            margin-bottom: 10px;
+            padding: 13px 17px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #e0efda;
+            color: #386240;
+        }
+
+        .alert-error {
+            background: #fae8e3;
+            color: #a54d44;
+        }
+
+        /* SHARED FULL-SCREEN SECTION */
+
+        .screen-section {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: clamp(55px, 7vh, 100px) 0;
+        }
+
+        /* SECTION 1: HERO */
+
+        .hero {
+            position: relative;
+            min-height: calc(100vh - var(--navbar-height));
+            min-height: calc(100svh - var(--navbar-height));
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            right: -160px;
+            top: 5%;
+            width: 570px;
+            height: 570px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(197, 211, 178, .28),
+                transparent 70%
+            );
+            pointer-events: none;
+        }
+
+        .hero-layout {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr)
+                                   minmax(0, .88fr);
+            align-items: center;
+            gap: clamp(30px, 5vw, 75px);
+            width: 100%;
+        }
+
+        .hero-copy {
+            min-width: 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #788c64;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 21px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--earth);
+        }
+
+        .hero h1 {
+            max-width: 720px;
+            margin: 25px 0 22px;
+            color: var(--forest);
+            font: 400 clamp(42px, 4.6vw, 68px)/1.12 var(--serif);
+            letter-spacing: -.8px;
+        }
+
+        .hero h1 em {
+            color: #81966e;
+            font-style: normal;
+        }
+
+        .hero-text {
+            max-width: 510px;
+            margin: 0;
+            color: #697b6b;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 32px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition:
+                background .2s,
+                transform .2s,
+                border-color .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            background: var(--forest);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--forest-soft);
+        }
+
+        .button-outline {
+            border-color: #cbd5c3;
+            background: var(--paper);
+            color: var(--forest);
+        }
+
+        .button-outline:hover {
+            background: var(--sage-light);
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 25px;
+            color: #889585;
+            font-size: 11px;
+        }
+
+        .hero-note span {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background: #e3e9d9;
+            color: var(--forest);
+            font-size: 12px;
+        }
+
+        /* HERO DASHBOARD PREVIEW */
+
+        .hero-visual {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            min-height: 440px;
+        }
+
+        .visual-back {
+            position: absolute;
+            inset: 35px 25px 18px 42px;
+            border: 1px solid #d9e2cf;
+            border-radius: 30px 100px 30px 90px;
+            background: #e3e9d7;
+            transform: rotate(5deg);
+        }
+
+        .visual-frame {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 28px;
+            border: 1px solid #e2e7dc;
+            border-radius: 23px;
+            background: var(--paper);
+            box-shadow: 0 25px 65px rgba(39, 66, 45, .10);
+        }
+
+        .mock-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mock-logo {
+            color: var(--forest);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .mock-dot-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .mock-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #d1dac8;
+        }
+
+        .mock-eyebrow {
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .mock-title {
+            margin-top: 7px;
+            color: var(--forest);
+            font-family: var(--serif);
+            font-size: 26px;
+        }
+
+        .mock-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .mock-card {
+            padding: 16px;
+            border: 1px solid #e4e9dc;
+            border-radius: 12px;
+            background: #f7f8f2;
+        }
+
+        .mock-card.sage {
+            background: #e9eee1;
+        }
+
+        .mock-label {
+            color: #71836d;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .mock-value {
+            margin-top: 7px;
+            color: var(--forest);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .mock-list {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e4e9dc;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .mock-list-title {
+            margin-bottom: 13px;
+            color: var(--forest);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .mock-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-top: 1px solid #edf0e8;
+            color: #647661;
+            font-size: 11px;
+        }
+
+        .mock-row strong {
+            color: #48694a;
+            font-size: 10px;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            top: 0;
+            right: -5px;
+            display: grid;
+            place-items: center;
+            width: 75px;
+            height: 75px;
+            border: 1px solid #c9d9bc;
+            border-radius: 24px;
+            background: #dce8cf;
+            color: var(--forest);
+            font-size: 34px;
+            transform: rotate(12deg);
+            box-shadow: 0 12px 30px rgba(45, 75, 48, .08);
+        }
+
+        /* SECTION 2: FEATURES */
+
+        .features {
+            border-top: 1px solid #e0e5d8;
+            background: #f0f2e9;
+        }
+
+        .features-content {
+            width: 100%;
+        }
+
+        .section-heading {
+            max-width: 640px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            margin: 15px 0 12px;
+            color: var(--forest);
+            font: 400 clamp(29px, 3vw, 40px)/1.25 var(--serif);
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            padding: 30px 26px;
+            border: 1px solid #dfe6d8;
+            border-radius: 17px;
+            background: var(--paper);
+            transition: transform .2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 50px;
+            height: 50px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            background: #e5eada;
+            color: var(--forest);
+        }
+
+        .feature-icon svg {
+            width: 25px;
+            height: 25px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 9px;
+            color: var(--forest);
+            font-size: 16px;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* SECTION 3: GET STARTED */
+
+        .cta {
+            position: relative;
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .cta::before {
+            content: "";
+            position: absolute;
+            top: -180px;
+            left: -180px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(174, 193, 153, .22),
+                transparent 70%
+            );
+            pointer-events: none;
+        }
+
+        .cta-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .cta-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            gap: 15px;
+            padding: 65px clamp(24px, 5vw, 75px);
+            border-radius: 25px;
+            background:
+                radial-gradient(
+                    circle at 95% 10%,
+                    rgba(205, 227, 188, .12),
+                    transparent 36%
+                ),
+                linear-gradient(
+                    120deg,
+                    #2b513b,
+                    #1b3c2d
+                );
+            color: white;
+            text-align: center;
+        }
+
+        .cta-eyebrow {
+            color: #c4d8b9;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cta-inner h2 {
+            max-width: 720px;
+            margin: 0;
+            font: 400 clamp(34px, 4.5vw, 57px)/1.15 var(--serif);
+        }
+
+        .cta-inner p {
+            max-width: 560px;
+            margin: 0;
+            color: #cbd9c7;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .cta-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 19px;
+        }
+
+        .cta .button-primary {
+            background: #e5e9da;
+            color: var(--forest);
+        }
+
+        .cta .button-primary:hover {
+            background: white;
+        }
+
+        .cta .button-outline {
+            border-color: #779482;
+            background: transparent;
+            color: white;
+        }
+
+        .cta .button-outline:hover {
+            background: rgba(255, 255, 255, .1);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            background: var(--cream);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            color: #8a9785;
+            font-size: 11px;
+        }
+
+        .footer strong {
+            color: var(--forest);
+        }
+
+        /* RESPONSIVE TABLET */
+
+        @media (max-width: 1000px) {
+            .hero-layout {
+                gap: 30px;
+            }
+
+            .hero h1 {
+                font-size: clamp(38px, 5vw, 54px);
+            }
+
+            .visual-frame {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .screen-section {
+                min-height: 100svh;
+                padding: 75px 0;
+            }
+
+            .hero {
+                min-height: calc(100svh - var(--navbar-height));
+            }
+
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero-copy {
+                text-align: center;
+            }
+
+            .hero h1,
+            .hero-text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions,
+            .hero-note {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 560px;
+                margin: 0 auto;
+            }
+
+            .feature-card {
+                min-height: auto;
+            }
+        }
+
+        /* RESPONSIVE MOBILE */
+
+        @media (max-width: 500px) {
+            :root {
+                --navbar-height: 76px;
+            }
+
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .nav-actions {
+                gap: 4px;
+            }
+
+            .brand-name {
+                font-size: 20px;
+            }
+
+            .brand-symbol {
+                width: 36px;
+                height: 36px;
+            }
+
+            .nav-link {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .screen-section {
+                padding: 55px 0;
+            }
+
+            .hero {
+                min-height: calc(100svh - var(--navbar-height));
+            }
+
+            .hero h1 {
+                font-size: clamp(36px, 9vw, 44px);
+            }
+
+            .hero-text {
+                font-size: 13px;
+            }
+
+            .hero-visual {
+                min-height: 380px;
+            }
+
+            .visual-frame {
+                padding: 18px;
+            }
+
+            .floating-leaf {
+                width: 54px;
+                height: 54px;
+                font-size: 26px;
+            }
+
+            .section-heading {
+                margin-bottom: 28px;
+            }
+
+            .feature-card {
+                padding: 25px 22px;
+            }
+
+            .cta-inner {
+                min-height: 450px;
+                padding: 45px 22px;
+            }
+
+            .cta-inner h2 {
+                font-size: 36px;
+            }
+
+            .cta-actions {
+                width: 100%;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* SMALL HEIGHT SCREENS */
+
+        @media (max-height: 680px) and (min-width: 801px) {
+            .screen-section {
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+
+            .hero-visual {
+                min-height: 380px;
+            }
+
+            .hero h1 {
+                font-size: clamp(38px, 4vw, 56px);
+            }
+
+            .visual-frame {
+                padding: 20px;
+            }
+
+            .section-heading {
+                margin-bottom: 25px;
+            }
+
+            .feature-card {
+                min-height: 225px;
+                padding: 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="container nav-inner">
+
+            <a class="brand"
+               href="/"
+               aria-label="GreenStock Home">
+
+                <span class="brand-symbol">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21V11"/>
+                        <path d="M12 15C7 15 4 12 4 6c5 0 8 3 8 9Z"/>
+                        <path d="M12 11c0-5 3-8 8-8 0 5-3 8-8 8Z"/>
+                    </svg>
+                </span>
+
+                <span class="brand-name">
+                    green<span>stock.</span>
+                </span>
+
+            </a>
+
+            <nav class="nav-actions" aria-label="Account navigation">
+
+                <a class="nav-link" href="/login">
+                    Login
+                </a>
+
+                <a class="nav-link nav-register" href="/register">
+                    Get Started
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+
+            <div class="container messages">
+
+                {% for category, message in messages %}
+
+                    <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}"
+                         role="status">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+    {% endwith %}
+
+    <main>
+
+        <!-- SECTION 1: HERO -->
+
+        <section class="hero screen-section" id="home">
+
+            <div class="container hero-layout">
+
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        Gardening Inventory, Simplified
+                    </div>
+
+                    <h1>
+                        Grow your business
+                        with <em>confidence.</em>
+                    </h1>
+
+                    <p class="hero-text">
+                        A calmer, more organized way to manage
+                        gardening supplies, keep track of stock,
+                        and record sales — all in one place.
+                        Let your inventory flourish while you
+                        focus on growing your business.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="/register"
+                           class="button button-primary">
+                            Get Started
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="/login"
+                           class="button button-outline">
+                            Sign In
+                        </a>
+
+                    </div>
+
+                    <div class="hero-note">
+                        <span aria-hidden="true">✓</span>
+                        Simple inventory. Smarter sales. Better growth.
+                    </div>
+
+                </div>
+
+                <!-- DECORATIVE DASHBOARD PREVIEW -->
+
+                <div class="hero-visual" aria-hidden="true">
+
+                    <div class="visual-back"></div>
+
+                    <div class="visual-frame">
+
+                        <div class="mock-top">
+
+                            <div class="mock-logo">
+                                greenstock.
+                            </div>
+
+                            <div class="mock-dot-group">
+                                <span class="mock-dot"></span>
+                                <span class="mock-dot"></span>
+                                <span class="mock-dot"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="mock-eyebrow">
+                            Your Garden Shop
+                        </div>
+
+                        <div class="mock-title">
+                            Growing beautifully.
+                        </div>
+
+                        <div class="mock-cards">
+
+                            <div class="mock-card">
+
+                                <div class="mock-label">
+                                    Total Products
+                                </div>
+
+                                <div class="mock-value">
+                                    124
+                                </div>
+
+                            </div>
+
+                            <div class="mock-card sage">
+
+                                <div class="mock-label">
+                                    Stock Units
+                                </div>
+
+                                <div class="mock-value">
+                                    856
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mock-list">
+
+                            <div class="mock-list-title">
+                                Inventory Overview
+                            </div>
+
+                            <div class="mock-row">
+                                <span>Organic Garden Soil</span>
+                                <strong>In Stock</strong>
+                            </div>
+
+                            <div class="mock-row">
+                                <span>Plant Fertilizer</span>
+                                <strong>In Stock</strong>
+                            </div>
+
+                            <div class="mock-row">
+                                <span>Garden Tools</span>
+                                <strong>Low Stock</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-leaf">
+                        🌿
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 2: FEATURES -->
+
+        <section class="features screen-section" id="features">
+
+            <div class="container features-content">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        What GreenStock Offers
+                    </div>
+
+                    <h2>
+                        Everything your garden shop needs.
+                    </h2>
+
+                    <p>
+                        Essential tools to keep your products,
+                        inventory, and sales running smoothly.
+                    </p>
+
+                </div>
+
+                <div class="features-grid">
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 7l9-4 9 4v10l-9 4-9-4V7Z"/>
+                                <path d="M3 7l9 4 9-4M12 11v10"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>
+                            Product Management
+                        </h3>
+
+                        <p>
+                            Add, update, organize, and find
+                            gardening supplies with ease.
+                            Keep product information accessible
+                            and your catalog organized.
+                        </p>
+
+                    </article>
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 19h16"/>
+                                <path d="M5 19V9l7-5 7 5v10"/>
+                                <path d="M9 19v-7h6v7"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>
+                            Stock Management
+                        </h3>
+
+                        <p>
+                            Track available stock, record new
+                            deliveries, and identify supplies
+                            that are running low before
+                            your shop runs out.
+                        </p>
+
+                    </article>
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="9" cy="20" r="1"/>
+                                <circle cx="19" cy="20" r="1"/>
+                                <path d="M2 3h2l3 12h12l3-9H5"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>
+                            Sales Management
+                        </h3>
+
+                        <p>
+                            Record customer purchases,
+                            automatically update stock,
+                            and review sales transactions
+                            through a clear, simple workspace.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION 3: CALL TO ACTION -->
+
+        <section class="cta screen-section" id="get-started">
+
+            <div class="container cta-container">
+
+                <div class="cta-inner">
+
+                    <span class="cta-eyebrow">
+                        Your Business, Better Organized
+                    </span>
+
+                    <h2>
+                        Ready to grow something great?
+                    </h2>
+
+                    <p>
+                        Bring your gardening products,
+                        inventory, and daily sales together
+                        in one beautifully organized workspace.
+                        Start managing your business with GreenStock.
+                    </p>
+
+                    <div class="cta-actions">
+
+                        <a href="/register"
+                           class="button button-primary">
+                            Create an Account
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="/login"
+                           class="button button-outline">
+                            Sign In
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <div>
+                <strong>GreenStock</strong>
+                · Gardening Supplies Inventory
+                and Sales Management System
+            </div>
+
+            <div>
+                Made for growing businesses 🌿
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

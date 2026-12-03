@@ -1,0 +1,1335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Management | GreenStock</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #244735;
+            --forest-deep: #1b3c2d;
+            --forest-soft: #355a43;
+            --cream: #f5f2e9;
+            --paper: #fffefa;
+            --sage: #e5e9da;
+            --olive: #788c64;
+            --ink: #293b2e;
+            --muted: #778476;
+            --line: #e2e5da;
+            --earth: #a98f77;
+            --serif: "DM Serif Display", Georgia, serif;
+            --sans: "Inter", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background: var(--cream);
+            color: var(--ink);
+            font: 14px/1.6 var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        :is(a, button, input, select, textarea):focus-visible {
+            outline: 3px solid #9fbd91;
+            outline-offset: 2px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            width: 244px;
+            height: 100vh;
+            height: 100dvh;
+            padding: 27px 16px 21px;
+            overflow-y: auto;
+            background:
+                radial-gradient(
+                    circle at 5% 10%,
+                    rgba(150,178,133,.11),
+                    transparent 42%
+                ),
+                linear-gradient(
+                    165deg,
+                    #294d39,
+                    #1b3c2d
+                );
+            color: #f6f7ee;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 38px;
+            padding: 0 9px;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #d9e6c7;
+            color: var(--forest);
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.9px;
+        }
+
+        .brand-name span {
+            color: #c4daa8;
+        }
+
+        .nav-caption {
+            margin: 0 12px 12px;
+            color: #a8bfaa;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: #d6e3d5;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            transition: background .2s, color .2s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,.09);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: #476a4f;
+            color: white;
+            font-weight: 700;
+        }
+
+        .nav-link svg,
+        .logout-btn svg {
+            flex-shrink: 0;
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-divider {
+            height: 1px;
+            margin: 20px 10px 18px;
+            background: rgba(255,255,255,.13);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 28px;
+        }
+
+        .sidebar-note {
+            margin-bottom: 16px;
+            padding: 15px;
+            border: 1px solid rgba(219,235,209,.12);
+            border-radius: 13px;
+            background: rgba(233,244,225,.06);
+        }
+
+        .sidebar-note strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #e4efd9;
+            font-size: 12px;
+        }
+
+        .sidebar-note p {
+            margin: 0;
+            color: #b3c9b5;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .logout-form {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid rgba(228,239,217,.22);
+            border-radius: 10px;
+            background: transparent;
+            color: #e1eadd;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,.09);
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            max-width: 1800px;
+            padding: 30px clamp(20px, 3.1vw, 48px) 35px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 29px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #84917e;
+            font-size: 12px;
+        }
+
+        .breadcrumb strong {
+            color: var(--forest);
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            padding: 7px 13px 7px 7px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            background: var(--paper);
+            font-size: 12px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--sage);
+            color: var(--forest);
+            font-weight: 700;
+        }
+
+        /* PAGE HEADING */
+
+        .page-head {
+            margin-bottom: 26px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #778b67;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .page-head h1 {
+            margin: 0;
+            color: var(--forest);
+            font: 400 clamp(31px,3vw,43px)/1.2 var(--serif);
+        }
+
+        .subtitle {
+            margin: 9px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* STOCK SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: var(--paper);
+            box-shadow: 0 3px 14px rgba(50,68,45,.025);
+        }
+
+        .summary-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .summary-label {
+            color: #71806d;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .summary-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #edf1e6;
+            color: #6b8665;
+            font-size: 18px;
+        }
+
+        .summary-value {
+            margin-top: 13px;
+            color: var(--forest);
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-note {
+            margin-top: 6px;
+            color: #99a397;
+            font-size: 11px;
+        }
+
+        .summary-warning .summary-icon {
+            background: #f5eddd;
+            color: #a5824d;
+        }
+
+        .summary-warning .summary-value {
+            color: #936d39;
+        }
+
+        /* LOW STOCK NOTICE */
+
+        .notice {
+            margin-bottom: 23px;
+            padding: 14px 17px;
+            border: 1px solid #e9dbbd;
+            border-radius: 11px;
+            background: #faf2e4;
+            color: #7f633b;
+            font-size: 13px;
+        }
+
+        /* CONTENT CARDS */
+
+        .card {
+            margin-bottom: 24px;
+            padding: 23px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--paper);
+        }
+
+        .card h2 {
+            margin: 0;
+            color: var(--forest);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 19px;
+        }
+
+        .section-description {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 30px;
+            background: var(--sage);
+            color: var(--forest);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* STOCK-IN FORM */
+
+        .stock-in-card {
+            background: #f0f3ea;
+            border-color: #dce4d3;
+        }
+
+        .stock-in-card h2 {
+            font: 400 24px/1.3 var(--serif);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 17px 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .form-group.wide {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #37543d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #d5dfcf;
+            border-radius: 9px;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-group :is(input,select,textarea):focus {
+            border-color: #7a9f70;
+            box-shadow: 0 0 0 3px rgba(133,166,115,.16);
+        }
+
+        .form-group textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .helper {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .form-actions {
+            margin-top: 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--forest);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--forest-soft);
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        /* INVENTORY TABLES */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th {
+            padding: 13px 11px;
+            border-bottom: 1px solid var(--line);
+            color: #7a8977;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-align: left;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 11px;
+            border-bottom: 1px solid #edf0e8;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #fafbf5;
+        }
+
+        .product-name {
+            color: var(--forest);
+            font-weight: 700;
+        }
+
+        .number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* STATUS BADGES */
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-ok,
+        .badge-stock-in {
+            background: #e7efe2;
+            color: #3f7150;
+        }
+
+        .badge-low {
+            background: #faf0df;
+            color: #956e39;
+        }
+
+        .badge-out,
+        .badge-stock-out {
+            background: #fae8e3;
+            color: #a54d44;
+        }
+
+        .badge-adjustment {
+            background: #e9ecf3;
+            color: #526381;
+        }
+
+        /* ALERTS AND FOOTER */
+
+        .alert {
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .alert-success {
+            background: #e2f0dc;
+            color: #396441;
+        }
+
+        .alert-error {
+            background: #f9e7e2;
+            color: #a04439;
+        }
+
+        .empty {
+            padding: 34px 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            color: #99a194;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1120px) {
+            .sidebar {
+                width: 215px;
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .summary-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+                padding: 17px 15px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .nav {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 7px;
+            }
+
+            .nav-link {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .nav-divider {
+                margin: 14px 0;
+            }
+
+            .sidebar-note {
+                display: none;
+            }
+
+            .sidebar-bottom {
+                margin-top: 14px;
+                padding-top: 0;
+            }
+
+            .main {
+                padding: 22px 16px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.wide {
+                grid-column: auto;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">✳</div>
+            <div class="brand-name">
+                green<span>stock.</span>
+            </div>
+        </div>
+
+        <div class="nav-caption">Main Menu</div>
+
+        <nav class="nav" aria-label="Main navigation">
+
+            <a class="nav-link"
+               href="{{ url_for('dashboard') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Dashboard
+            </a>
+
+            <a class="nav-link"
+               href="{{ url_for('products_page') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7l9-4 9 4v10l-9 4-9-4V7Z"/>
+                    <path d="M3 7l9 4 9-4M12 11v10"/>
+                </svg>
+                Products
+            </a>
+
+            <a class="nav-link active"
+               aria-current="page"
+               href="{{ url_for('stock_page') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 19h16"/>
+                    <path d="M5 19V9l7-5 7 5v10"/>
+                    <path d="M9 19v-7h6v7"/>
+                </svg>
+                Stock Management
+            </a>
+
+            <a class="nav-link"
+               href="{{ url_for('sales_page') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1"/>
+                    <circle cx="19" cy="20" r="1"/>
+                    <path d="M2 3h2l3 12h12l3-9H5"/>
+                </svg>
+                Sales Management
+            </a>
+
+        </nav>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-caption">
+            Administration
+        </div>
+
+        <nav class="nav" aria-label="Administration">
+            <a class="nav-link"
+               href="{{ url_for('admin_security_page') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2l8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-4Z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+                Security Monitoring
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                <strong>Growing with purpose.</strong>
+                <p>
+                    Every stock update helps your
+                    gardening business flourish.
+                </p>
+            </div>
+
+            <form class="logout-form"
+                  method="POST"
+                  action="{{ url_for('logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button class="logout-btn" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <path d="M16 17l5-5-5-5"/>
+                        <path d="M21 12H9"/>
+                    </svg>
+                    Log Out
+                </button>
+
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                GreenStock <span>/</span>
+                <strong>Stock Management</strong>
+            </div>
+
+            <div class="account">
+                <div class="avatar" aria-hidden="true">
+                    {{ session.get('username', 'U')[:1]|upper }}
+                </div>
+                <span>
+                    {{ session.get('username', 'User') }}
+                </span>
+            </div>
+
+        </header>
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-head">
+            <p class="eyebrow">
+                Inventory / Stock Management
+            </p>
+
+            <h1>
+                Keep your inventory growing.
+            </h1>
+
+            <p class="subtitle">
+                Monitor available supplies, record
+                deliveries, and review stock movements.
+            </p>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ 'alert-success' if category == 'success' else 'alert-error' }}"
+                     role="status">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- STOCK SUMMARY -->
+
+        <section class="summary-grid"
+                 aria-label="Stock summary">
+
+            <article class="summary-card">
+
+                <div class="summary-top">
+                    <span class="summary-label">
+                        Total Products
+                    </span>
+                    <span class="summary-icon" aria-hidden="true">
+                        ▦
+                    </span>
+                </div>
+
+                <div class="summary-value">
+                    {{ stock_summary.total_products }}
+                </div>
+
+                <div class="summary-note">
+                    Products in inventory
+                </div>
+
+            </article>
+
+            <article class="summary-card">
+
+                <div class="summary-top">
+                    <span class="summary-label">
+                        Available Stock Units
+                    </span>
+                    <span class="summary-icon" aria-hidden="true">
+                        ↥
+                    </span>
+                </div>
+
+                <div class="summary-value">
+                    {{ stock_summary.total_units }}
+                </div>
+
+                <div class="summary-note">
+                    Units ready for sale
+                </div>
+
+            </article>
+
+            <article class="summary-card summary-warning">
+
+                <div class="summary-top">
+                    <span class="summary-label">
+                        Low-Stock / Out-of-Stock Products
+                    </span>
+                    <span class="summary-icon" aria-hidden="true">
+                        !
+                    </span>
+                </div>
+
+                <div class="summary-value">
+                    {{ stock_summary.low_stock_products }}
+                </div>
+
+                <div class="summary-note">
+                    Products requiring attention
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- LOW STOCK NOTICE -->
+
+        {% if stock_summary.low_stock_products > 0 %}
+            <div class="notice" role="status">
+                <strong>Low-Stock Alert:</strong>
+                {{ stock_summary.low_stock_products }}
+                product(s) have reached or fallen below
+                their minimum stock level.
+                Review the inventory below.
+            </div>
+        {% endif %}
+
+        <!-- RECORD INCOMING STOCK -->
+
+        <section class="card stock-in-card"
+                 aria-labelledby="stock-in-heading">
+
+            <div class="card-header">
+
+                <div>
+                    <p class="eyebrow">
+                        New Supply Delivery
+                    </p>
+
+                    <h2 id="stock-in-heading">
+                        Record Incoming Stock
+                    </h2>
+
+                    <p class="section-description">
+                        Add received supplies to an existing
+                        product and create a stock
+                        transaction record.
+                    </p>
+                </div>
+
+                <span class="pill">
+                    Stock In +
+                </span>
+
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('stock_page') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="product_id">
+                            Select Product
+                        </label>
+
+                        <select id="product_id"
+                                name="product_id"
+                                required>
+
+                            <option value="">
+                                -- Choose Product --
+                            </option>
+
+                            {% for product in products %}
+                                <option value="{{ product.product_id }}">
+                                    {{ product.product_name }}
+                                    (Current: {{ product.quantity }})
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity Received
+                        </label>
+
+                        <input type="number"
+                               id="quantity"
+                               name="quantity"
+                               min="1"
+                               max="1000000"
+                               step="1"
+                               placeholder="Enter quantity"
+                               required>
+
+                        <span class="helper">
+                            Enter a positive whole number.
+                        </span>
+
+                    </div>
+
+                    <div class="form-group wide">
+
+                        <label for="notes">
+                            Transaction Notes (Optional)
+                        </label>
+
+                        <textarea id="notes"
+                                  name="notes"
+                                  maxlength="1000"
+                                  placeholder="e.g. New supply delivery"></textarea>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button class="btn"
+                            type="submit"
+                            {% if not products %}disabled{% endif %}>
+                        + Record Stock In
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- CURRENT INVENTORY -->
+
+        <section class="card"
+                 aria-labelledby="inventory-heading">
+
+            <div class="card-header">
+
+                <div>
+                    <h2 id="inventory-heading">
+                        Current Stock Inventory
+                    </h2>
+
+                    <p class="section-description">
+                        Review available quantities
+                        and minimum stock levels.
+                    </p>
+                </div>
+
+                <span class="pill">
+                    Live Inventory
+                </span>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Available Units</th>
+                            <th>Minimum Level</th>
+                            <th>Stock Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for product in products %}
+
+                        <tr>
+
+                            <td class="number muted">
+                                {{ product.product_id }}
+                            </td>
+
+                            <td class="product-name">
+                                {{ product.product_name }}
+                            </td>
+
+                            <td>
+                                {{ product.category_name or 'Uncategorized' }}
+                            </td>
+
+                            <td class="number">
+                                {{ product.quantity }}
+                            </td>
+
+                            <td class="number">
+                                {{ product.low_stock_level }}
+                            </td>
+
+                            <td>
+
+                                {% if product.quantity == 0 %}
+                                    <span class="badge badge-out">
+                                        Out of Stock
+                                    </span>
+
+                                {% elif product.quantity <= product.low_stock_level %}
+                                    <span class="badge badge-low">
+                                        Low Stock
+                                    </span>
+
+                                {% else %}
+                                    <span class="badge badge-ok">
+                                        In Stock
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td class="empty" colspan="6">
+                                No products available.
+                                Add products first.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- STOCK TRANSACTION HISTORY -->
+
+        <section class="card"
+                 aria-labelledby="history-heading">
+
+            <div class="card-header">
+
+                <div>
+                    <h2 id="history-heading">
+                        Recent Stock Transactions
+                    </h2>
+
+                    <p class="section-description">
+                        Latest 50 recorded stock movements.
+                    </p>
+                </div>
+
+                <span class="pill">
+                    Transaction History
+                </span>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Product</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Recorded By (User ID)</th>
+                            <th>Notes</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for record in stock_history %}
+
+                        <tr>
+
+                            <td class="number muted">
+                                {{ record.transaction_id }}
+                            </td>
+
+                            <td class="product-name">
+                                {{ record.product_name }}
+                            </td>
+
+                            <td>
+
+                                {% if record.transaction_type == 'STOCK_IN' %}
+                                    <span class="badge badge-stock-in">
+                                        Stock In
+                                    </span>
+
+                                {% elif record.transaction_type == 'STOCK_OUT' %}
+                                    <span class="badge badge-stock-out">
+                                        Stock Out
+                                    </span>
+
+                                {% else %}
+                                    <span class="badge badge-adjustment">
+                                        Adjustment
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+                            <td class="number">
+                                {{ record.quantity }}
+                            </td>
+
+                            <td class="number">
+                                {{ record.user_id }}
+                            </td>
+
+                            <td>
+                                {{ record.notes or '-' }}
+                            </td>
+
+                            <td class="number">
+
+                                {% if record.transaction_date %}
+                                    {{ record.transaction_date.strftime(
+                                        '%Y-%m-%d %I:%M %p'
+                                    ) }}
+                                {% else %}
+                                    -
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td class="empty" colspan="7">
+                                No stock transactions recorded yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            GreenStock · Gardening Supplies
+            Inventory and Sales Management System
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | GreenStock</title>
+
+    <script
+        src="https://www.google.com/recaptcha/api.js"
+        async
+        defer>
+    </script>
+
+    <style>
+        /* ========================================
+           GREENSTOCK - EARTHY LOGIN PAGE
+           RESPONSIVE FULL-SCREEN DESIGN
+        ======================================== */
+
+        :root {
+            --forest: #173e2c;
+            --forest-hover: #315b3d;
+            --sage: #daddc8;
+            --cream: #f3efe5;
+            --ink: #29392b;
+            --muted: #71806e;
+            --border: #dce0d2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #96c58c;
+            outline-offset: 2px;
+        }
+
+        /* ========================================
+           FULL-SCREEN LAYOUT
+        ======================================== */
+
+        .login-layout {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 32fr)
+                minmax(0, 68fr);
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* ========================================
+           EARTHY BRANDING PANEL
+        ======================================== */
+
+        .brand-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            min-width: 0;
+            padding:
+                clamp(20px, 3vh, 36px)
+                clamp(22px, 2.8vw, 44px);
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    ellipse at 10% 15%,
+                    rgba(218,221,198,0.55),
+                    transparent 52%
+                ),
+                linear-gradient(
+                    150deg,
+                    #f8f5ec 0%,
+                    #f0eddf 55%,
+                    #e4e5d6 100%
+                );
+
+            border-right: 1px solid #dadfcd;
+        }
+
+        .brand-logo {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--forest);
+            font-size: clamp(21px, 1.8vw, 25px);
+            font-weight: 700;
+            letter-spacing: -0.7px;
+            white-space: nowrap;
+        }
+
+        .brand-logo span {
+            color: #668151;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background: #dce8c6;
+            color: #305b3c;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .brand-message {
+            position: relative;
+            z-index: 1;
+            max-width: 380px;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: #668151;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            line-height: 1.6;
+            text-transform: uppercase;
+        }
+
+        .brand-message h1 {
+            margin: 0 0 17px;
+            color: var(--forest);
+            font-size: clamp(30px, 2.8vw, 43px);
+            line-height: 1.18;
+            letter-spacing: -1.2px;
+        }
+
+        .brand-message h1 em {
+            color: #668151;
+            font-style: normal;
+        }
+
+        .brand-message p {
+            max-width: 345px;
+            margin: 0;
+            color: #697b69;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            max-width: 320px;
+            color: #7b866e;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Botanical decoration */
+
+        .decoration {
+            position: absolute;
+            right: -145px;
+            bottom: 12%;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(98,124,82,0.2);
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle,
+                rgba(161,183,132,0.1),
+                transparent 70%
+            );
+
+            pointer-events: none;
+        }
+
+        .decoration::before,
+        .decoration::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(98,124,82,0.18);
+            border-radius: 50%;
+        }
+
+        .decoration::before {
+            inset: 38px;
+        }
+
+        .decoration::after {
+            inset: 82px;
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 320px;
+            right: -95px;
+            top: 12%;
+            border-radius: 90% 0 90% 0;
+            transform: rotate(-28deg);
+            background: rgba(122,151,104,0.1);
+            pointer-events: none;
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 155px;
+            height: 240px;
+            left: -85px;
+            bottom: 12%;
+            border-radius: 0 90% 0 90%;
+            transform: rotate(25deg);
+            background: rgba(122,151,104,0.09);
+            pointer-events: none;
+        }
+
+        /* ========================================
+           FOREST-GREEN LOGIN ENVIRONMENT
+        ======================================== */
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            padding:
+                clamp(14px, 2.5vh, 32px)
+                30px;
+
+            background:
+                radial-gradient(
+                    ellipse at 90% 7%,
+                    rgba(153,180,124,0.13),
+                    transparent 42%
+                ),
+                radial-gradient(
+                    ellipse at 12% 92%,
+                    rgba(126,150,94,0.12),
+                    transparent 45%
+                ),
+                linear-gradient(
+                    150deg,
+                    #183e2d 0%,
+                    #204832 50%,
+                    #153526 100%
+                );
+        }
+
+        /* ========================================
+           LOGIN CARD
+        ======================================== */
+
+        .form-container {
+            width: 100%;
+            max-width: 525px;
+            padding: clamp(20px, 3vh, 32px);
+
+            background: #fdfcf8;
+            border: 1px solid rgba(233,230,215,0.85);
+            border-radius: 19px;
+
+            box-shadow:
+                0 20px 60px rgba(4,24,13,0.2),
+                0 4px 14px rgba(4,24,13,0.08);
+        }
+
+        .form-eyebrow {
+            margin: 0 0 8px;
+            color: #71885c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .form-container h2 {
+            margin: 0;
+            color: #213d2b;
+            font-size: clamp(30px, 2.8vw, 39px);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .form-subtitle {
+            margin: 8px 0 clamp(14px, 2.3vh, 24px);
+            color: #718071;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           FORM FIELDS
+        ======================================== */
+
+        .login-form {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border: 0;
+        }
+
+        .field {
+            margin-bottom: clamp(12px, 1.9vh, 19px);
+        }
+
+        .login-form label {
+            display: block;
+            margin: 0 0 7px;
+            color: #37543d;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .login-form input:not([type="hidden"]) {
+            display: block;
+            width: 100%;
+            height: clamp(46px, 6vh, 53px);
+            margin: 0;
+            padding: 0 15px;
+            background: white;
+            color: var(--ink);
+            border: 1px solid #d5dfcf;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+
+            transition:
+                border-color 0.2s,
+                box-shadow 0.2s;
+        }
+
+        .login-form input::placeholder {
+            color: #93a095;
+        }
+
+        .login-form input:focus {
+            border-color: #7a9f70;
+            box-shadow:
+                0 0 0 3px rgba(133,166,115,0.16);
+        }
+
+        /* ========================================
+           SHOW / HIDE PASSWORD
+        ======================================== */
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .login-form .password-wrap input {
+            padding-right: 60px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 7px;
+            transform: translateY(-50%);
+
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin: 0;
+            padding: 0;
+
+            background: transparent;
+            color: #637963;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            background: #edf2e8;
+            color: #234932;
+        }
+
+        .password-toggle svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .field-hint {
+            margin: 6px 0 0;
+            color: #718071;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* ========================================
+           GOOGLE RECAPTCHA
+        ======================================== */
+
+        .captcha-section {
+            margin: clamp(12px, 2vh, 19px) 0;
+        }
+
+        .captcha-label {
+            margin: 0 0 9px;
+            color: #37543d;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .captcha-container {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        /* ========================================
+           SIGN IN BUTTON
+        ======================================== */
+
+        .login-button {
+            display: block;
+            width: 100%;
+            min-height: clamp(46px, 6vh, 53px);
+            margin: 0;
+            padding: 12px 18px;
+
+            background: #234d34;
+            color: white;
+            border: 0;
+            border-radius: 10px;
+
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-button:hover {
+            background: #376547;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ========================================
+           ACCOUNT LINKS
+        ======================================== */
+
+        .form-links {
+            margin-top: clamp(12px, 2vh, 20px);
+            padding-top: clamp(12px, 2vh, 18px);
+            border-top: 1px solid #e1e6da;
+            text-align: center;
+        }
+
+        .form-links p {
+            margin: 6px 0;
+            color: #718071;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-links a {
+            color: #426b45;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .form-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           MESSAGES
+        ======================================== */
+
+        .flash-message {
+            margin: 0 0 15px;
+            padding: 11px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .flash-success {
+            background: #e0f4e6;
+            color: #175b34;
+        }
+
+        .flash-error {
+            background: #fde9e6;
+            color: #a52b22;
+        }
+
+        /* ========================================
+           SHORT LAPTOP SCREENS
+        ======================================== */
+
+        @media (min-width: 681px) and (max-height: 740px) {
+            .brand-panel {
+                gap: 15px;
+                padding-top: 18px;
+                padding-bottom: 18px;
+            }
+
+            .brand-message h1 {
+                font-size: clamp(27px, 2.4vw, 35px);
+                margin-bottom: 12px;
+            }
+
+            .brand-message p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .form-panel {
+                padding: 12px 25px;
+            }
+
+            .form-container {
+                padding: 18px 26px;
+            }
+
+            .form-container h2 {
+                font-size: 31px;
+            }
+
+            .form-subtitle {
+                margin: 6px 0 12px;
+                line-height: 1.4;
+            }
+
+            .field {
+                margin-bottom: 10px;
+            }
+
+            .login-form input:not([type="hidden"]) {
+                height: 45px;
+            }
+
+            .field-hint {
+                margin-top: 4px;
+            }
+
+            .captcha-section {
+                margin: 10px 0;
+            }
+
+            .captcha-label {
+                margin-bottom: 6px;
+            }
+
+            .login-button {
+                min-height: 45px;
+            }
+
+            .form-links {
+                margin-top: 10px;
+                padding-top: 9px;
+            }
+
+            .form-links p {
+                margin: 4px 0;
+            }
+        }
+
+        /* ========================================
+           TABLET
+        ======================================== */
+
+        @media (max-width: 1000px) {
+            .login-layout {
+                grid-template-columns:
+                    minmax(0, 35fr)
+                    minmax(0, 65fr);
+            }
+
+            .brand-panel {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            .brand-message h1 {
+                font-size: clamp(27px, 3vw, 36px);
+            }
+
+            .form-panel {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+        }
+
+        /* ========================================
+           MOBILE
+        ======================================== */
+
+        @media (max-width: 680px) {
+            .login-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                min-height: auto;
+                padding: 20px 22px;
+                gap: 0;
+                border-right: none;
+                border-bottom: 1px solid #dadfcd;
+            }
+
+            .brand-message,
+            .brand-footer,
+            .decoration,
+            .brand-panel::before,
+            .brand-panel::after {
+                display: none;
+            }
+
+            .brand-logo {
+                font-size: 23px;
+            }
+
+            .form-panel {
+                align-items: flex-start;
+                padding: 24px 15px 35px;
+            }
+
+            .form-container {
+                max-width: 520px;
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+
+            .form-container h2 {
+                font-size: 31px;
+            }
+
+            .login-form input:not([type="hidden"]) {
+                height: 51px;
+                font-size: 16px;
+            }
+
+            .login-button {
+                min-height: 51px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .form-panel {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .form-container {
+                padding: 20px 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-layout">
+
+    <!-- EARTHY BRANDING -->
+    <aside class="brand-panel">
+
+        <div class="brand-logo">
+            <div
+                class="brand-mark"
+                aria-hidden="true">✳</div>
+
+            <div>
+                green<span>stock.</span>
+            </div>
+        </div>
+
+        <div class="brand-message">
+
+            <div class="eyebrow">
+                Grow smarter. Manage better.
+            </div>
+
+            <h1>
+                A better way to
+                <em>grow your business.</em>
+            </h1>
+
+            <p>
+                Bring your gardening inventory,
+                stock movements, and daily sales
+                together in one simple workspace.
+            </p>
+        </div>
+
+        <div class="brand-footer">
+            GreenStock · Gardening Supplies
+            Inventory &amp; Sales Management
+        </div>
+
+        <div
+            class="decoration"
+            aria-hidden="true"></div>
+
+    </aside>
+
+    <!-- LOGIN SECTION -->
+    <main class="form-panel">
+
+        <div class="form-container">
+
+            <div class="form-eyebrow">
+                Your GreenStock Workspace
+            </div>
+
+            <h2>Welcome back.</h2>
+
+            <p class="form-subtitle">
+                Sign in to manage your gardening
+                supplies and daily operations.
+            </p>
+
+            <!-- FLASH MESSAGES -->
+            {% with messages =
+                get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="flash-message
+                        {{ 'flash-success'
+                           if category == 'success'
+                           else 'flash-error' }}"
+                        role="status">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+            <!-- LOGIN FORM -->
+            <form
+                class="login-form"
+                id="loginForm"
+                method="POST"
+                action="{{ url_for('login') }}">
+
+                <!-- CSRF TOKEN -->
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}">
+
+                <!-- USERNAME -->
+                <div class="field">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        maxlength="20"
+                        required>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="field">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="passwordToggle"
+                            class="password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            title="Show password">
+
+                            <svg
+                                id="eyeIcon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true">
+
+                                <path
+                                    d="M2 12s3.5-7 10-7
+                                       10 7 10 7
+                                       -3.5 7-10 7
+                                       S2 12 2 12Z"/>
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                    <p class="field-hint">
+                        Select the eye icon to check
+                        your password before signing in.
+                    </p>
+
+                </div>
+
+                <!-- RECAPTCHA -->
+                <div class="captcha-section">
+
+                    <div class="captcha-label">
+                        Security Verification
+                    </div>
+
+                    {% if recaptcha_site_key is defined
+                          and recaptcha_site_key %}
+
+                        <div class="captcha-container">
+
+                            <div
+                                class="g-recaptcha"
+                                data-sitekey="{{ recaptcha_site_key }}">
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <div
+                            class="flash-message flash-error"
+                            role="alert">
+                            CAPTCHA is currently unavailable.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- SIGN IN -->
+                <button
+                    type="submit"
+                    class="login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <!-- ACCOUNT LINKS -->
+            <div class="form-links">
+
+                <p>
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">
+                        Create Account
+                    </a>
+                </p>
+
+                <!--
+                    INSTRUCTOR REQUIREMENT:
+                    Show Forgot Password only after
+                    2 consecutive failed login attempts.
+
+                    The Flask backend supplies the
+                    show_forgot_password variable.
+                -->
+                {% if show_forgot_password %}
+                    <p id="forgotPasswordLink">
+                        Forgot your password?
+                        <a href="{{ url_for('forgot_password') }}">
+                            Reset Password
+                        </a>
+                    </p>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- PASSWORD VISIBILITY SCRIPT -->
+<script>
+"use strict";
+
+const passwordInput =
+    document.getElementById("password");
+
+const toggleButton =
+    document.getElementById("passwordToggle");
+
+const eyeIcon =
+    document.getElementById("eyeIcon");
+
+const eyeOpen = `
+    <path d="M2 12s3.5-7 10-7
+             10 7 10 7
+             -3.5 7-10 7S2 12 2 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+`;
+
+const eyeClosed = `
+    <path d="M3 3l18 18"/>
+    <path d="M10.6 5.1A10.8 10.8 0 0 1 12 5
+             c6.5 0 10 7 10 7
+             a15.8 15.8 0 0 1-4 4.7"/>
+    <path d="M6.4 6.5C3.5 8.4 2 12 2 12
+             s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/>
+`;
+
+toggleButton.addEventListener("click", function () {
+
+    const shouldShow =
+        passwordInput.type === "password";
+
+    passwordInput.type =
+        shouldShow ? "text" : "password";
+
+    toggleButton.setAttribute(
+        "aria-label",
+        shouldShow ? "Hide password" : "Show password"
+    );
+
+    toggleButton.setAttribute(
+        "aria-pressed",
+        String(shouldShow)
+    );
+
+    toggleButton.title =
+        shouldShow ? "Hide password" : "Show password";
+
+    eyeIcon.innerHTML =
+        shouldShow ? eyeClosed : eyeOpen;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+config.py
+config.local.py
+secrets/
+*.key
+*.pem
+
+# SQL database files
+*.sql
+*.db
+*.sqlite3
+
+# Backup and ZIP files
+*.bak
+*.zip
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | GreenStock</title>
+
+    <script
+        src="https://www.google.com/recaptcha/api.js?render=explicit"
+        async
+        defer>
+    </script>
+
+    <style>
+        :root {
+            --forest: #173e2c;
+            --forest-hover: #315b3d;
+            --cream: #f3efe5;
+            --paper: #fdfcf8;
+            --ink: #29392b;
+            --muted: #71806e;
+            --border: #dce0d2;
+            --error: #b42318;
+            --success: #277545;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        a {
+            color: #426b45;
+        }
+
+        :is(button, a, input, select, textarea):focus-visible {
+            outline: 3px solid #96c58c;
+            outline-offset: 2px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .register-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+            min-height: 100vh;
+        }
+
+        /* LEFT BRANDING PANEL */
+
+        .brand-panel {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-self: start;
+            gap: 24px;
+            min-width: 0;
+            height: 100vh;
+            padding: 32px clamp(22px, 3vw, 44px);
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    ellipse at 10% 15%,
+                    rgba(218, 221, 198, .55),
+                    transparent 52%
+                ),
+                linear-gradient(
+                    150deg,
+                    #f8f5ec,
+                    #f0eddf 55%,
+                    #e4e5d6
+                );
+
+            border-right: 1px solid #dadfcd;
+        }
+
+        .brand-logo {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--forest);
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -.7px;
+            white-space: nowrap;
+        }
+
+        .brand-logo span {
+            color: #668151;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #dce8c6;
+            color: #305b3c;
+            font-size: 24px;
+        }
+
+        .brand-message {
+            position: relative;
+            z-index: 1;
+            max-width: 380px;
+        }
+
+        .eyebrow {
+            margin-bottom: 14px;
+            color: #668151;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-message h1 {
+            margin: 0 0 17px;
+            color: var(--forest);
+            font-size: clamp(30px, 2.8vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -1.2px;
+        }
+
+        .brand-message h1 em {
+            color: #668151;
+            font-style: normal;
+        }
+
+        .brand-message p {
+            max-width: 345px;
+            margin: 0;
+            color: #697b69;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            color: #7b866e;
+            font-size: 12px;
+        }
+
+        .decoration {
+            position: absolute;
+            right: -145px;
+            bottom: 12%;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(98, 124, 82, .2);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .decoration::before,
+        .decoration::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(98, 124, 82, .18);
+            border-radius: 50%;
+        }
+
+        .decoration::before {
+            inset: 38px;
+        }
+
+        .decoration::after {
+            inset: 82px;
+        }
+
+        /* RIGHT REGISTRATION PANEL */
+
+        .form-panel {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-width: 0;
+            padding: 32px clamp(16px, 4vw, 55px) 45px;
+
+            background:
+                radial-gradient(
+                    ellipse at 90% 7%,
+                    rgba(153, 180, 124, .13),
+                    transparent 42%
+                ),
+                linear-gradient(
+                    150deg,
+                    #183e2d,
+                    #204832 50%,
+                    #153526
+                );
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 760px;
+            padding: clamp(24px, 3vw, 40px);
+            background: var(--paper);
+            border: 1px solid rgba(233, 230, 215, .85);
+            border-radius: 20px;
+
+            box-shadow:
+                0 20px 60px rgba(4, 24, 13, .2),
+                0 4px 14px rgba(4, 24, 13, .08);
+        }
+
+        .form-eyebrow {
+            margin: 0 0 9px;
+            color: #71885c;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .form-container h2 {
+            margin: 0;
+            color: #213d2b;
+            font-size: clamp(28px, 3vw, 38px);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .form-subtitle {
+            margin: 10px 0 25px;
+            color: #718071;
+            font-size: 15px;
+        }
+
+        /* THREE-STEP PROGRESS INDICATOR */
+
+        .steps {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 28px 0 30px;
+        }
+
+        .step-indicator {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .step-number {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #d8dfd2;
+            background: #f0f2e9;
+            color: #778476;
+            font-size: 15px;
+            font-weight: 700;
+            transition: background .2s, color .2s;
+        }
+
+        .step-indicator.active .step-number {
+            background: var(--forest);
+            border-color: var(--forest);
+            color: white;
+        }
+
+        .step-indicator.completed .step-number {
+            background: #dcebd6;
+            border-color: #a6c69f;
+            color: #276440;
+        }
+
+        .step-text {
+            color: #839081;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .step-indicator.active .step-text {
+            color: var(--forest);
+        }
+
+        .step-indicator.completed .step-text {
+            color: #47744f;
+        }
+
+        .step-line {
+            flex: .45;
+            height: 2px;
+            margin-top: 19px;
+            background: #dce3d6;
+        }
+
+        /* FORM SECTIONS */
+
+        .register-form {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+        }
+
+        .wizard-page[hidden] {
+            display: none !important;
+        }
+
+        .page-intro {
+            margin-bottom: 22px;
+        }
+
+        .page-intro h3 {
+            margin: 0 0 7px;
+            color: var(--forest);
+            font-size: 23px;
+        }
+
+        .page-intro p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .form-section {
+            margin: 0 0 28px;
+            padding: 0;
+            border: 0;
+            min-width: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 19px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 29px;
+            height: 29px;
+            border-radius: 9px;
+            background: #e6eddb;
+            color: #416b45;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: var(--forest);
+            font-size: 17px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px 18px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            display: block;
+            margin: 0 0 7px;
+            color: #37543d;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .required-mark {
+            color: #a65c44;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 48px;
+            margin: 0;
+            padding: 11px 13px;
+            border: 1px solid #d5dfcf;
+            border-radius: 10px;
+            background: white;
+            color: var(--ink);
+            font-size: 15px;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #7a9f70;
+            box-shadow: 0 0 0 3px rgba(133, 166, 115, .16);
+        }
+
+        .field textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .field select {
+            cursor: pointer;
+        }
+
+        .field-hint {
+            margin: 6px 0 0;
+            color: #718071;
+            font-size: 12px;
+        }
+
+        /* PASSWORD VISIBILITY */
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 53px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 6px;
+            transform: translateY(-50%);
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #637963;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            background: #edf2e8;
+        }
+
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* PASSWORD STRENGTH METER */
+
+        .password-strength {
+            margin-top: 11px;
+        }
+
+        .strength-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .strength-label {
+            font-weight: 700;
+        }
+
+        .strength-bars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .strength-bar {
+            height: 7px;
+            background: #e4e8df;
+            border-radius: 6px;
+        }
+
+        .password-strength[data-strength="Weak"]
+        .strength-bar:nth-child(1) {
+            background: #c84a41;
+        }
+
+        .password-strength[data-strength="Medium"]
+        .strength-bar:nth-child(-n+2) {
+            background: #d6a032;
+        }
+
+        .password-strength[data-strength="Strong"]
+        .strength-bar {
+            background: #31834d;
+        }
+
+        .password-strength[data-strength="Weak"]
+        .strength-label {
+            color: #b42318;
+        }
+
+        .password-strength[data-strength="Medium"]
+        .strength-label {
+            color: #98701e;
+        }
+
+        .password-strength[data-strength="Strong"]
+        .strength-label {
+            color: #277545;
+        }
+
+        .password-strength-help {
+            margin: 7px 0 0;
+            color: #718071;
+            font-size: 12px;
+        }
+
+        /* SECURITY QUESTIONS */
+
+        .security-note {
+            margin: 0 0 17px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #eef2e7;
+            color: #576c58;
+            font-size: 13px;
+        }
+
+        .security-questions {
+            display: grid;
+            gap: 17px;
+        }
+
+        .security-question-group {
+            display: grid;
+            gap: 14px;
+            padding: 17px;
+            background: #f8faf5;
+            border: 1px solid #e0e7d9;
+            border-radius: 12px;
+        }
+
+        .security-question-group h4 {
+            margin: 0;
+            color: var(--forest);
+            font-size: 15px;
+        }
+
+        .security-error {
+            display: none;
+            padding: 11px 13px;
+            color: var(--error);
+            background: #fff1ee;
+            border: 1px solid #f5cbc4;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .security-error.visible {
+            display: block;
+        }
+
+        .field select.invalid {
+            border-color: var(--error);
+        }
+
+        /* PRIVACY */
+
+        .privacy-box {
+            padding: 17px;
+            border: 1px solid #dce3d5;
+            border-radius: 12px;
+            background: #f4f5ee;
+        }
+
+        .privacy-box p {
+            margin: 0 0 15px;
+            color: #657466;
+            font-size: 14px;
+        }
+
+        .consent-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            color: #37543d;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .consent-label input {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            margin: 3px 0 0;
+            accent-color: #315b3d;
+        }
+
+        /* CAPTCHA */
+
+        .captcha-description {
+            margin: 0 0 15px;
+            color: #718071;
+            font-size: 14px;
+        }
+
+        .captcha-container {
+            max-width: 100%;
+            overflow-x: auto;
+            padding-bottom: 3px;
+        }
+
+        /* WIZARD BUTTONS */
+
+        .wizard-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .wizard-button {
+            flex: 1;
+            min-height: 50px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            background: #234d34;
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #376547;
+        }
+
+        .button-secondary {
+            background: #e7eddf;
+            color: #325b3d;
+        }
+
+        .button-secondary:hover {
+            background: #d9e5d0;
+        }
+
+        .wizard-button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        /* FOOTER */
+
+        .form-footer {
+            margin-top: 23px;
+            padding-top: 19px;
+            border-top: 1px solid #e1e6da;
+            text-align: center;
+        }
+
+        .form-footer p {
+            margin: 0;
+            color: #718071;
+            font-size: 13px;
+        }
+
+        .form-footer a {
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-message {
+            margin: 0 0 17px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .flash-success {
+            background: #e0f4e6;
+            color: #175b34;
+        }
+
+        .flash-error {
+            background: #fde9e6;
+            color: #a52b22;
+        }
+
+        /* HONEYPOT */
+
+        .honeypot {
+            position: absolute;
+            left: -10000px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .register-layout {
+                grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+            }
+
+            .brand-panel {
+                padding: 24px 22px;
+            }
+
+            .form-panel {
+                padding: 24px 18px 35px;
+            }
+
+            .form-container {
+                padding: 25px 23px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .register-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                position: relative;
+                height: auto;
+                padding: 20px 22px;
+                border-right: 0;
+                border-bottom: 1px solid #dadfcd;
+            }
+
+            .brand-message,
+            .brand-footer,
+            .decoration {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 20px 13px 35px;
+            }
+
+            .form-container {
+                padding: 23px 18px;
+                border-radius: 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-full {
+                grid-column: auto;
+            }
+
+            .field input,
+            .field select,
+            .field textarea {
+                font-size: 16px;
+            }
+
+            .steps {
+                gap: 3px;
+            }
+
+            .step-text {
+                font-size: 10px;
+            }
+
+            .step-line {
+                flex: .2;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+/* ==========================================
+   GREENSTOCK REGISTRATION
+   100% BROWSER ZOOM - VIEWPORT FIT
+   THREE-STEP REGISTRATION
+========================================== */
+
+/* Prevent the entire browser page from scrolling */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Use the available browser height */
+.register-layout {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Keep the left branding panel in the viewport */
+.brand-panel {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Right panel fills the viewport */
+.form-panel {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 16px clamp(14px, 2vw, 30px);
+    overflow: hidden;
+    align-items: stretch;
+}
+
+/* Registration card fits inside the browser */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 850px;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: clamp(16px, 2vh, 24px)
+             clamp(18px, 2vw, 30px);
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+/* Compact registration heading */
+.form-eyebrow {
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.form-container h2 {
+    font-size: clamp(24px, 2.2vw, 32px);
+}
+
+.form-subtitle {
+    margin: 5px 0 10px;
+    font-size: 13px;
+}
+
+/* Keep the progress indicator visible */
+.steps {
+    flex-shrink: 0;
+    margin: 10px 0 15px;
+    gap: 6px;
+}
+
+.step-indicator {
+    gap: 4px;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+}
+
+.step-text {
+    font-size: 11px;
+}
+
+.step-line {
+    margin-top: 16px;
+}
+
+/* Form occupies the remaining vertical space */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Only the active step occupies the available area */
+.wizard-page {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2px 5px 0 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #b4c8b0 transparent;
+}
+
+.wizard-page[hidden] {
+    display: none !important;
+}
+
+/* Compact section spacing */
+.page-intro {
+    margin-bottom: 12px;
+}
+
+.page-intro h3 {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+.page-intro p {
+    font-size: 12px;
+}
+
+.form-section {
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    margin-bottom: 11px;
+    padding-bottom: 7px;
+}
+
+.section-heading h3 {
+    font-size: 15px;
+}
+
+.section-number {
+    width: 25px;
+    height: 25px;
+    font-size: 11px;
+}
+
+/* Two-column fields use less vertical space */
+.form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 15px;
+}
+
+.field label {
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+/* Keep fields readable at 100% zoom */
+.field input,
+.field select,
+.field textarea {
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.field textarea {
+    min-height: 56px;
+}
+
+.field-hint {
+    margin-top: 3px;
+    font-size: 11px;
+}
+
+/* Compact password meter */
+.password-strength {
+    margin-top: 6px;
+}
+
+.strength-heading {
+    margin-bottom: 4px;
+}
+
+.strength-bar {
+    height: 5px;
+}
+
+.password-strength-help {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+/* Compact security questions */
+.security-note {
+    margin-bottom: 11px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.security-questions {
+    gap: 10px;
+}
+
+.security-question-group {
+    gap: 9px;
+    padding: 12px;
+}
+
+.security-question-group h4 {
+    font-size: 13px;
+}
+
+/* Navigation stays at the bottom of each step */
+.wizard-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    flex-shrink: 0;
+    margin-top: 15px;
+    padding: 12px 0 3px;
+    background: var(--paper, #fdfcf8);
+    border-top: 1px solid #e1e6da;
+}
+
+.wizard-button {
+    min-height: 43px;
+    padding: 9px 13px;
+    font-size: 13px;
+}
+
+/* Keep sign-in footer visible */
+.form-footer {
+    flex-shrink: 0;
+    margin-top: 9px;
+    padding-top: 9px;
+}
+
+.form-footer p {
+    font-size: 12px;
+}
+
+/* ==========================================
+   SMALL DESKTOP / LAPTOP
+========================================== */
+
+@media (max-height: 700px) and (min-width: 681px) {
+    .form-panel {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .form-container {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+
+    .steps {
+        margin-top: 7px;
+        margin-bottom: 9px;
+    }
+
+    .step-number {
+        width: 28px;
+        height: 28px;
+    }
+
+    .step-line {
+        margin-top: 14px;
+    }
+}
+
+/* ==========================================
+   TABLET AND MOBILE
+========================================== */
+
+@media (max-width: 680px) {
+    html,
+    body {
+        overflow: hidden;
+    }
+
+    .register-layout {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+    }
+
+    .brand-panel {
+        position: relative;
+        flex-shrink: 0;
+        height: auto;
+        min-height: 0;
+        padding: 10px 16px;
+    }
+
+    .brand-logo {
+        font-size: 20px;
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-message,
+    .brand-footer,
+    .decoration {
+        display: none;
+    }
+
+    .form-panel {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 15px 13px;
+        border-radius: 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .field-full {
+        grid-column: auto;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        font-size: 16px;
+    }
+
+    .steps {
+        gap: 3px;
+    }
+
+    .step-text {
+        font-size: 10px;
+    }
+
+    .wizard-button {
+        font-size: 12px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="register-layout">
+
+    <!-- LEFT BRANDING -->
+
+    <aside class="brand-panel">
+
+        <div class="brand-logo">
+            <div class="brand-mark" aria-hidden="true">✳</div>
+            <div>green<span>stock.</span></div>
+        </div>
+
+        <div class="brand-message">
+            <div class="eyebrow">
+                Grow smarter. Manage better.
+            </div>
+
+            <h1>
+                Start growing with
+                <em>GreenStock.</em>
+            </h1>
+
+            <p>
+                Create your account to manage gardening
+                supplies, organize inventory, and keep
+                track of sales in one convenient workspace.
+            </p>
+        </div>
+
+        <div class="brand-footer">
+            GreenStock · Gardening Supplies
+            Inventory &amp; Sales Management
+        </div>
+
+        <div class="decoration" aria-hidden="true"></div>
+
+    </aside>
+
+    <!-- REGISTRATION PANEL -->
+
+    <main class="form-panel">
+
+        <div class="form-container">
+
+            <div class="form-eyebrow">
+                Join the GreenStock Workspace
+            </div>
+
+            <h2>Create your account.</h2>
+
+            <p class="form-subtitle">
+                Complete these three steps to create
+                your GreenStock account.
+            </p>
+
+            <!-- STEP INDICATOR -->
+
+            <div class="steps" aria-label="Registration progress">
+
+                <div class="step-indicator active">
+                    <span class="step-number">1</span>
+                    <span class="step-text">Personal Details</span>
+                </div>
+
+                <div class="step-line"></div>
+
+                <div class="step-indicator">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Account Security</span>
+                </div>
+
+                <div class="step-line"></div>
+
+                <div class="step-indicator">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Verification</span>
+                </div>
+
+            </div>
+
+            <!-- SERVER FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div
+                        class="flash-message {{ 'flash-success' if category == 'success' else 'flash-error' }}"
+                        role="status">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- COMPLETE REGISTRATION FORM -->
+
+            <form
+                method="POST"
+                action="{{ url_for('register') }}"
+                class="register-form"
+                id="registerForm">
+
+                <!-- CSRF PROTECTION -->
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}">
+
+                <!-- HONEYPOT PROTECTION -->
+
+                <div class="honeypot" aria-hidden="true">
+                    <label for="website_url">Website URL</label>
+
+                    <input
+                        type="text"
+                        id="website_url"
+                        name="website_url"
+                        value=""
+                        tabindex="-1"
+                        autocomplete="off">
+                </div>
+
+                <!-- =====================================
+                     PAGE 1 - PERSONAL DETAILS
+                ===================================== -->
+
+                <div class="wizard-page" data-step="0">
+
+                    <div class="page-intro">
+                        <h3>Personal Details</h3>
+                        <p>
+                            Enter your personal information
+                            and employee details.
+                        </p>
+                    </div>
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">01</span>
+                            <h3>Personal Information</h3>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="id_number">
+                                    ID Number
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="id_number"
+                                    name="id_number"
+                                    placeholder="xxxx-xxxx"
+                                    pattern="[0-9]{4}-[0-9]{4}"
+                                    maxlength="9"
+                                    title="Use the format xxxx-xxxx."
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="first_name">
+                                    First Name
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="first_name"
+                                    name="first_name"
+                                    maxlength="50"
+                                    autocomplete="given-name"
+                                    placeholder="Enter first name"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="middle_name">
+                                    Middle Name
+                                    <span class="required-mark">optional</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="middle_name"
+                                    name="middle_name"
+                                    maxlength="50"
+                                    placeholder="Optional">
+                            </div>
+
+                            <div class="field">
+                                <label for="family_name">
+                                    Family Name
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="family_name"
+                                    name="family_name"
+                                    maxlength="50"
+                                    autocomplete="family-name"
+                                    placeholder="Enter family name"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="name_extension">
+                                    Name Extension
+                                    <span class="required-mark">optional</span>
+                                </label>
+
+                                <select
+                                    id="name_extension"
+                                    name="name_extension">
+
+                                    <option value="">None</option>
+                                    <option value="Jr">Jr.</option>
+                                    <option value="Sr">Sr.</option>
+                                    <option value="Other">Other</option>
+
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="birthdate">
+                                    Birthdate
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="birthdate"
+                                    name="birthdate"
+                                    autocomplete="bday"
+                                    required>
+                            </div>
+
+                            <div class="field field-full">
+                                <label for="address">
+                                    Complete Address
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <textarea
+                                    id="address"
+                                    name="address"
+                                    autocomplete="street-address"
+                                    placeholder="House/Street, Barangay, City, Province"
+                                    required></textarea>
+                            </div>
+
+                            <div class="field field-full">
+                                <label for="email">
+                                    Email Address
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    maxlength="100"
+                                    autocomplete="email"
+                                    placeholder="you@example.com"
+                                    required>
+
+                                <p class="field-hint">
+                                    Use an email address you can access
+                                    for OTP verification.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- EMPLOYEE INFORMATION -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">02</span>
+                            <h3>Employee Information</h3>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="employee_id">
+                                    Employee ID
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="employee_id"
+                                    name="employee_id"
+                                    placeholder="Enter employee ID"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="contact_number">
+                                    Contact Number
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="contact_number"
+                                    name="contact_number"
+                                    autocomplete="tel"
+                                    placeholder="Enter contact number"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="job_position">
+                                    Job Position
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <select
+                                    id="job_position"
+                                    name="job_position"
+                                    required>
+
+                                    <option value="">Select Position</option>
+                                    <option value="Shop Owner">Shop Owner</option>
+                                    <option value="Cashier">Cashier</option>
+                                    <option value="Inventory Staff">Inventory Staff</option>
+                                    <option value="Other">Other</option>
+
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="date_hired">
+                                    Date Hired
+                                    <span class="required-mark">optional</span>
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="date_hired"
+                                    name="date_hired">
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <div class="wizard-actions">
+
+                        <button
+                            type="button"
+                            class="wizard-button button-primary"
+                            data-next>
+                            Continue to Account Security
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- =====================================
+                     PAGE 2 - ACCOUNT SECURITY
+                ===================================== -->
+
+                <div
+                    class="wizard-page"
+                    data-step="1"
+                    hidden>
+
+                    <div class="page-intro">
+                        <h3>Account Security</h3>
+                        <p>
+                            Create your username and password,
+                            then choose three security questions.
+                        </p>
+                    </div>
+
+                    <!-- ACCOUNT INFORMATION -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">03</span>
+                            <h3>Account Information</h3>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <!-- USERNAME -->
+
+                            <div class="field field-full">
+                                <label for="username">
+                                    Username
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    minlength="6"
+                                    maxlength="20"
+                                    pattern="[A-Za-z][A-Za-z0-9]{5,19}"
+                                    autocomplete="username"
+                                    placeholder="Choose a username"
+                                    title="6–20 characters, letters and numbers only. Start with a letter."
+                                    required>
+
+                                <p class="field-hint">
+                                    6–20 characters. Start with a letter.
+                                    Letters and numbers only.
+                                </p>
+                            </div>
+
+                            <!-- PASSWORD -->
+
+                            <div class="field">
+                                <label for="password">
+                                    Password
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <div class="password-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        minlength="8"
+                                        maxlength="64"
+                                        autocomplete="new-password"
+                                        placeholder="Create a password"
+                                        required>
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        data-target="password"
+                                        aria-label="Show password"
+                                        aria-pressed="false"
+                                        title="Show password">
+
+                                        <svg viewBox="0 0 24" aria-hidden="true">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+
+                                    </button>
+
+                                </div>
+
+                                <!-- PASSWORD STRENGTH -->
+
+                                <div
+                                    class="password-strength"
+                                    id="password-strength"
+                                    data-strength=""
+                                    aria-live="polite">
+
+                                    <div class="strength-heading">
+                                        <span>Password strength</span>
+
+                                        <span
+                                            class="strength-label"
+                                            id="password-strength-label">
+                                            Enter a password
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        class="strength-bars"
+                                        aria-hidden="true">
+
+                                        <div class="strength-bar"></div>
+                                        <div class="strength-bar"></div>
+                                        <div class="strength-bar"></div>
+
+                                    </div>
+
+                                    <p
+                                        class="password-strength-help"
+                                        id="password-strength-help">
+
+                                        Use 8–64 characters with uppercase,
+                                        lowercase, and a number.
+
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <!-- CONFIRM PASSWORD -->
+
+                            <div class="field">
+                                <label for="confirm_password">
+                                    Re-enter Password
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <div class="password-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="confirm_password"
+                                        name="confirm_password"
+                                        minlength="8"
+                                        maxlength="64"
+                                        autocomplete="new-password"
+                                        placeholder="Confirm password"
+                                        required>
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        data-target="confirm_password"
+                                        aria-label="Show confirmation password"
+                                        aria-pressed="false"
+                                        title="Show password">
+
+                                        <svg viewBox="0 0 24" aria-hidden="true">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+
+                                    </button>
+
+                                </div>
+
+                                <p
+                                    class="field-hint"
+                                    id="password-match-message"
+                                    aria-live="polite">
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- SECURITY QUESTIONS -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">04</span>
+                            <h3>Security Questions</h3>
+                        </div>
+
+                        <p class="security-note">
+
+                            Choose three different security questions.
+                            Your answers will be securely hashed
+                            and used during password recovery.
+
+                        </p>
+
+                        {% set security_questions = [
+                            (1, "What was the name of your first pet?"),
+                            (2, "Who was your best friend in elementary school?"),
+                            (3, "Who was your favorite teacher in high school?"),
+                            (4, "What is your mother's maiden first name?"),
+                            (5, "What street did you live on in Grade 1?"),
+                            (6, "What was the first song you learned by heart?"),
+                            (7, "What was the name of your elementary school?"),
+                            (8, "What dish did you cook for the first time?")
+                        ] %}
+
+                        <div class="security-questions">
+
+                            {% for position in range(1, 4) %}
+
+                            <div class="security-question-group">
+
+                                <h4>
+                                    Security Question {{ position }}
+                                </h4>
+
+                                <div class="field">
+
+                                    <label for="security_question_{{ position }}">
+                                        Choose Question
+                                        <span class="required-mark">*</span>
+                                    </label>
+
+                                    <select
+                                        id="security_question_{{ position }}"
+                                        name="security_question_{{ position }}"
+                                        class="security-question-select"
+                                        required>
+
+                                        <option value="">
+                                            Select a security question
+                                        </option>
+
+                                        {% for number, question in security_questions %}
+
+                                        <option value="{{ number }}">
+                                            Q{{ number }} — {{ question }}
+                                        </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+                                <div class="field">
+
+                                    <label for="security_answer_{{ position }}">
+                                        Your Answer
+                                        <span class="required-mark">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="security_answer_{{ position }}"
+                                        name="security_answer_{{ position }}"
+                                        minlength="2"
+                                        maxlength="50"
+                                        pattern="[A-Za-z]+( [A-Za-z]+)*"
+                                        title="2–50 characters, letters and single spaces only."
+                                        placeholder="Enter your answer"
+                                        autocomplete="off"
+                                        required>
+
+                                    <p class="field-hint">
+                                        2–50 characters. Letters and
+                                        single spaces only. No double spaces.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            {% endfor %}
+
+                            <p
+                                id="security-question-error"
+                                class="security-error"
+                                role="alert"
+                                aria-live="polite">
+
+                                Please choose three different security questions.
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <div class="wizard-actions">
+
+                        <button
+                            type="button"
+                            class="wizard-button button-secondary"
+                            data-back>
+                            Back
+                        </button>
+
+                        <button
+                            type="button"
+                            class="wizard-button button-primary"
+                            data-next>
+                            Continue to Verification
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- =====================================
+                     PAGE 3 - FINAL VERIFICATION
+                ===================================== -->
+
+                <div
+                    class="wizard-page"
+                    data-step="2"
+                    hidden>
+
+                    <div class="page-intro">
+                        <h3>Final Verification</h3>
+
+                        <p>
+                            Review the privacy notice and complete
+                            the security verification.
+                        </p>
+                    </div>
+
+                    <!-- PRIVACY NOTICE -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">05</span>
+                            <h3>Privacy Notice</h3>
+                        </div>
+
+                        <div class="privacy-box">
+
+                            <p>
+                                GreenStock collects personal and account
+                                information to manage user accounts,
+                                inventory activities, and sales records.
+
+                                Your information will be protected
+                                and used only for system purposes.
+                            </p>
+
+                            <label class="consent-label">
+
+                                <input
+                                    type="checkbox"
+                                    name="consent"
+                                    value="yes"
+                                    required>
+
+                                <span>
+
+                                    I have read the Privacy Notice
+                                    and agree to the collection
+                                    and processing of my personal
+                                    data in accordance with the
+                                    Data Privacy Act of 2012
+                                    (RA 10173).
+
+                                    <span class="required-mark">*</span>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+                    <!-- CAPTCHA -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">06</span>
+                            <h3>Security Verification</h3>
+                        </div>
+
+                        <p class="captcha-description">
+                            Complete the CAPTCHA verification
+                            before creating your GreenStock account.
+                        </p>
+
+                        {% if recaptcha_site_key is defined and recaptcha_site_key %}
+
+                        <div class="captcha-container">
+
+                            <div
+                                id="registration-captcha"
+                                data-sitekey="{{ recaptcha_site_key }}">
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <div
+                            class="flash-message flash-error"
+                            role="alert">
+                            CAPTCHA is currently unavailable.
+                        </div>
+
+                        {% endif %}
+
+                    </section>
+
+                    <div class="wizard-actions">
+
+                        <button
+                            type="button"
+                            class="wizard-button button-secondary"
+                            data-back>
+                            Back
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="wizard-button button-primary"
+                            id="create-account-button"
+                            {% if not recaptcha_site_key|default('') %}
+                            disabled
+                            {% endif %}>
+                            Create Account
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <!-- FOOTER -->
+
+            <div class="form-footer">
+
+                <p>
+                    Already have an account?
+
+                    <a href="{{ url_for('login') }}">
+                        Sign In
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   FORM REFERENCES
+========================================== */
+
+const registerForm = document.getElementById(
+    "registerForm"
+);
+
+const wizardPages = Array.from(
+    document.querySelectorAll(".wizard-page")
+);
+
+const indicators = Array.from(
+    document.querySelectorAll(".step-indicator")
+);
+
+const passwordInput = document.getElementById(
+    "password"
+);
+
+const confirmPasswordInput = document.getElementById(
+    "confirm_password"
+);
+
+const strengthBox = document.getElementById(
+    "password-strength"
+);
+
+const strengthLabel = document.getElementById(
+    "password-strength-label"
+);
+
+const strengthHelp = document.getElementById(
+    "password-strength-help"
+);
+
+const passwordMatchMessage = document.getElementById(
+    "password-match-message"
+);
+
+const securityQuestionSelects = [
+    document.getElementById("security_question_1"),
+    document.getElementById("security_question_2"),
+    document.getElementById("security_question_3")
+];
+
+const securityQuestionError = document.getElementById(
+    "security-question-error"
+);
+
+let currentStep = 0;
+
+let captchaWidgetId = null;
+
+
+/* ==========================================
+   PASSWORD VISIBILITY
+========================================== */
+
+const eyeOpen = `
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+`;
+
+const eyeClosed = `
+    <path d="M3 3l18 18"/>
+    <path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a15.8 15.8 0 0 1-4 4.7"/>
+    <path d="M6.4 6.5C3.5 8.4 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/>
+`;
+
+document.querySelectorAll(
+    ".password-toggle"
+).forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const input = document.getElementById(
+            button.dataset.target
+        );
+
+        if (!input) {
+            return;
+        }
+
+        const show = input.type === "password";
+
+        input.type = show ? "text" : "password";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(show)
+        );
+
+        button.setAttribute(
+            "aria-label",
+            show ? "Hide password" : "Show password"
+        );
+
+        button.title = show
+            ? "Hide password"
+            : "Show password";
+
+        const svg = button.querySelector("svg");
+
+        if (svg) {
+            svg.innerHTML = show
+                ? eyeClosed
+                : eyeOpen;
+        }
+    });
+});
+
+
+/* ==========================================
+   PASSWORD STRENGTH RULES
+   MATCHES validation.py
+========================================== */
+
+const commonPasswords = new Set([
+    "password",
+    "password123",
+    "12345678",
+    "123456789",
+    "qwerty123",
+    "admin123",
+    "admin1234",
+    "letmein123",
+    "welcome123"
+]);
+
+function getPasswordStrength(value) {
+
+    if (
+        typeof value !== "string" ||
+        value.length < 8 ||
+        value.length > 64 ||
+        /\s/.test(value)
+    ) {
+        return "Weak";
+    }
+
+    const lower = value.toLowerCase();
+
+    if (
+        commonPasswords.has(lower) ||
+        lower.includes("password")
+    ) {
+        return "Weak";
+    }
+
+    const hasUpper = /[A-Z]/.test(value);
+    const hasLower = /[a-z]/.test(value);
+    const hasNumber = /[0-9]/.test(value);
+    const hasSpecial = /[^A-Za-z0-9\s]/.test(value);
+
+    if (!(hasUpper && hasLower && hasNumber)) {
+        return "Weak";
+    }
+
+    if (
+        value.length >= 12 &&
+        hasSpecial
+    ) {
+        return "Strong";
+    }
+
+    return "Medium";
+}
+
+
+function validatePasswordStrength() {
+
+    const value = passwordInput.value;
+
+    if (!value) {
+
+        strengthBox.dataset.strength = "";
+
+        strengthLabel.textContent =
+            "Enter a password";
+
+        strengthHelp.textContent =
+            "Use 8–64 characters with uppercase, lowercase, and a number.";
+
+        passwordInput.setCustomValidity("");
+
+        return false;
+    }
+
+    const strength = getPasswordStrength(value);
+
+    strengthBox.dataset.strength = strength;
+
+    strengthLabel.textContent = strength;
+
+    if (strength === "Weak") {
+
+        passwordInput.setCustomValidity(
+            "Weak password. Use 8–64 characters with uppercase, lowercase, and numbers. Avoid spaces and common passwords."
+        );
+
+        strengthHelp.textContent =
+            "Weak passwords cannot be submitted.";
+
+        return false;
+    }
+
+    passwordInput.setCustomValidity("");
+
+    if (strength === "Strong") {
+
+        strengthHelp.textContent =
+            "Strong password. Meets all password requirements.";
+
+    } else {
+
+        strengthHelp.textContent =
+            "Medium password. Accepted. Add a symbol and use at least 12 characters for Strong.";
+    }
+
+    return true;
+}
+
+
+/* ==========================================
+   PASSWORD CONFIRMATION
+========================================== */
+
+function validatePasswordMatch() {
+
+    const password = passwordInput.value;
+
+    const confirmation = confirmPasswordInput.value;
+
+    if (!confirmation) {
+
+        confirmPasswordInput.setCustomValidity("");
+
+        passwordMatchMessage.textContent = "";
+
+        return false;
+    }
+
+    if (password !== confirmation) {
+
+        confirmPasswordInput.setCustomValidity(
+            "Passwords do not match."
+        );
+
+        passwordMatchMessage.textContent =
+            "Passwords do not match.";
+
+        passwordMatchMessage.style.color =
+            "#b42318";
+
+        return false;
+    }
+
+    confirmPasswordInput.setCustomValidity("");
+
+    passwordMatchMessage.textContent =
+        "Passwords match.";
+
+    passwordMatchMessage.style.color =
+        "#315b3d";
+
+    return true;
+}
+
+passwordInput.addEventListener(
+    "input",
+    function() {
+        validatePasswordStrength();
+        validatePasswordMatch();
+    }
+);
+
+confirmPasswordInput.addEventListener(
+    "input",
+    validatePasswordMatch
+);
+
+
+/* ==========================================
+   SECURITY QUESTIONS
+========================================== */
+
+function validateDistinctSecurityQuestions() {
+
+    const selected = securityQuestionSelects
+        .map(function(select) {
+            return select.value;
+        })
+        .filter(Boolean);
+
+    const hasDuplicates =
+        new Set(selected).size !== selected.length;
+
+    securityQuestionSelects.forEach(
+        function(select) {
+
+            select.setCustomValidity(
+                hasDuplicates
+                    ? "Please choose three different security questions."
+                    : ""
+            );
+
+            select.classList.toggle(
+                "invalid",
+                hasDuplicates && select.value !== ""
+            );
+        }
+    );
+
+    securityQuestionError.classList.toggle(
+        "visible",
+        hasDuplicates
+    );
+
+    return !hasDuplicates;
+}
+
+securityQuestionSelects.forEach(
+    function(select) {
+
+        select.addEventListener(
+            "change",
+            validateDistinctSecurityQuestions
+        );
+    }
+);
+
+
+/* ==========================================
+   CAPTCHA EXPLICIT RENDERING
+
+   CAPTCHA is rendered only after
+   the final step becomes visible.
+========================================== */
+
+function renderRegistrationCaptcha() {
+
+    if (currentStep !== 2) {
+        return;
+    }
+
+    const container = document.getElementById(
+        "registration-captcha"
+    );
+
+    if (!container) {
+        return;
+    }
+
+    if (captchaWidgetId !== null) {
+        return;
+    }
+
+    if (
+        !window.grecaptcha ||
+        typeof window.grecaptcha.render !== "function"
+    ) {
+        return;
+    }
+
+    captchaWidgetId = window.grecaptcha.render(
+        container,
+        {
+            sitekey: container.dataset.sitekey
+        }
+    );
+}
+
+
+/* ==========================================
+   PAGE VALIDATION
+========================================== */
+
+function getPageFields(stepIndex) {
+
+    return Array.from(
+        wizardPages[stepIndex].querySelectorAll(
+            "input, select, textarea"
+        )
+    ).filter(function(field) {
+
+        return !field.disabled &&
+            field.type !== "hidden" &&
+            field.type !== "button" &&
+            field.type !== "submit";
+    });
+}
+
+
+function validatePage(stepIndex) {
+
+    const fields = getPageFields(stepIndex);
+
+    if (stepIndex === 1) {
+
+        validatePasswordStrength();
+
+        validatePasswordMatch();
+
+        validateDistinctSecurityQuestions();
+    }
+
+    for (const field of fields) {
+
+        if (!field.checkValidity()) {
+
+            field.reportValidity();
+
+            field.focus();
+
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+/* ==========================================
+   SHOW REGISTRATION STEP
+========================================== */
+
+function showStep(stepIndex) {
+
+    if (
+        stepIndex < 0 ||
+        stepIndex >= wizardPages.length
+    ) {
+        return;
+    }
+
+    currentStep = stepIndex;
+
+    wizardPages.forEach(
+        function(page, index) {
+
+            page.hidden = index !== currentStep;
+
+        }
+    );
+
+    indicators.forEach(
+        function(indicator, index) {
+
+            indicator.classList.toggle(
+                "active",
+                index === currentStep
+            );
+
+            indicator.classList.toggle(
+                "completed",
+                index < currentStep
+            );
+        }
+    );
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if (currentStep === 2) {
+
+        if (
+            window.grecaptcha &&
+            typeof window.grecaptcha.ready === "function"
+        ) {
+
+            window.grecaptcha.ready(
+                renderRegistrationCaptcha
+            );
+
+        } else {
+
+            renderRegistrationCaptcha();
+        }
+    }
+}
+
+
+/* ==========================================
+   NEXT BUTTONS
+========================================== */
+
+document.querySelectorAll(
+    "[data-next]"
+).forEach(function(button) {
+
+    button.addEventListener(
+        "click",
+        function() {
+
+            if (!validatePage(currentStep)) {
+                return;
+            }
+
+            showStep(currentStep + 1);
+        }
+    );
+});
+
+
+/* ==========================================
+   BACK BUTTONS
+========================================== */
+
+document.querySelectorAll(
+    "[data-back]"
+).forEach(function(button) {
+
+    button.addEventListener(
+        "click",
+        function() {
+
+            showStep(currentStep - 1);
+        }
+    );
+});
+
+
+/* ==========================================
+   FINAL FORM SUBMISSION
+========================================== */
+
+registerForm.addEventListener(
+    "submit",
+    function(event) {
+
+        // Validate all previous pages before
+        // allowing the browser to submit.
+
+        for (let index = 0; index < 3; index++) {
+
+            if (index === 1) {
+
+                validatePasswordStrength();
+
+                validatePasswordMatch();
+
+                validateDistinctSecurityQuestions();
+            }
+
+            const fields = getPageFields(index);
+
+            const invalidField = fields.find(
+                function(field) {
+                    return !field.checkValidity();
+                }
+            );
+
+            if (invalidField) {
+
+                event.preventDefault();
+
+                showStep(index);
+
+                invalidField.focus();
+
+                invalidField.reportValidity();
+
+                return;
+            }
+        }
+
+        // The Flask backend must also verify
+        // password strength, CSRF, CAPTCHA,
+        // and all other registration rules.
+    }
+);
+
+
+/* ==========================================
+   INITIALIZATION
+========================================== */
+
+showStep(0);
+
+</script>
+
+</body>
+</html>
